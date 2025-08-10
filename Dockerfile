@@ -1,7 +1,7 @@
 # Builder Image
 FROM golang:1.24 AS builder
 
-WORKDIR /notifeed
+WORKDIR /app
 COPY . .
 RUN go mod download
 RUN go build -v -o ./bin/ .
@@ -11,10 +11,6 @@ FROM alpine:latest
 
 RUN apk add --no-cache libc6-compat
 
-COPY --from=builder /notifeed/bin/notifeed /usr/bin/notifeed
-
-WORKDIR /notifeed
-
-EXPOSE 5656
+COPY --from=builder /app/bin/notifeed /usr/bin/notifeed
 
 ENTRYPOINT ["/usr/bin/notifeed"]

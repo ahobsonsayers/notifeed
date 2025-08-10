@@ -2,19 +2,17 @@
 version: "3"
 
 tasks:
-  lint:
-    cmds:
-      - golangci-lint run
-
   format:
     cmds:
-      - go fmt ./...
+      - go tool gofumpt -l -w .
+
+  lint:
+    cmds:
+      - go tool golangci-lint run .
 
   test:
     cmds:
-      - |
-        go clean -testcache
-        go test ./...
+      - go test ./...
 
   build:
     cmds:
@@ -34,4 +32,4 @@ tasks:
       - |
         docker run --rm \
           --name notifeed \
-          arranhs/notifeed
+          -t arranhs/notifeed
